@@ -1,0 +1,20 @@
+{
+  "name": "resume-job-matcher-local",
+  "version": "0.1.0",
+  "description": "Local resume-to-job matcher with PDF mapping, recruiter intro generation, and Boss Chrome import.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "docx": "9.6.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "5.6.205",
+    "sharp": "0.34.5"
+  }
+}

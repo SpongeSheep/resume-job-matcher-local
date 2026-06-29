@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>简历岗位匹配</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>简历岗位匹配</h1>
+          <p>上传标准简历 PDF，生成简历-JD 连线匹配图和改写建议。</p>
+        </div>
+        <div class="status-pill" id="serverState">本地运行</div>
+      </header>
+
+      <section class="layout">
+        <form class="panel input-panel" id="jobForm">
+          <div class="field">
+            <label>Chrome 导入（可选）</label>
+            <div class="import-row">
+              <button class="ghost-button" id="importLatestCapture" type="button">导入最近 Chrome 页面</button>
+            </div>
+            <p class="helper-text" id="captureStatus">在 Boss 岗位页点击扩展按钮后，可在这里导入岗位内容。</p>
+          </div>
+
+          <div class="field">
+            <label for="jobDescription">岗位描述</label>
+            <textarea
+              id="jobDescription"
+              name="jobDescription"
+              placeholder="粘贴岗位职责、任职要求、加分项..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="resumePdf">标准版简历 PDF</label>
+            <div class="key-row">
+              <input id="resumePdf" name="resumePdf" type="file" accept="application/pdf,.pdf" />
+              <button class="ghost-button" id="saveDefaultResume" type="button">保存为默认</button>
+            </div>
+            <p class="helper-text" id="defaultResumeStatus">正在读取默认简历状态...</p>
+          </div>
+
+          <div class="config-grid">
+            <div class="field">
+              <label for="provider">模型提供方</label>
+              <select id="provider" name="provider">
+                <option value="deepseek">DeepSeek</option>
+                <option value="kimi">Kimi</option>
+                <option value="glm">GLM</option>
+                <option value="openai-compatible">OpenAI-compatible</option>
+                <option value="local-demo">local-demo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="model">模型名</label>
+              <input id="model" name="model" value="deepseek-chat" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="baseUrl">Base URL</label>
+            <input id="baseUrl" name="baseUrl" value="https://api.deepseek.com" />
+          </div>
+
+          <div class="field">
+            <label for="apiKey">API Key</label>
+            <div class="key-row">
+              <input id="apiKey" name="apiKey" type="password" placeholder="local-demo 可留空" />
+              <button class="ghost-button" id="saveApiKey" type="button">保存密钥</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-action" id="generateMatch" type="button">
+              <span>生成匹配图</span>
+            </button>
+            <button class="secondary-action" id="generateIntro" type="button">
+              <span>生成介绍语</span>
+            </button>
+          </div>
+        </form>
+
+        <aside class="side">
+          <section class="panel result-panel">
+            <div class="panel-title">
+              <h2>当前任务</h2>
+              <button class="ghost-button" id="refreshHistory" type="button">刷新</button>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><span id="progressBar"></span></div>
+              <strong id="taskStatus">等待输入</strong>
+              <p id="taskMessage">粘贴岗位描述并上传 PDF 后开始生成。</p>
+            </div>
+            <div class="downloads" id="downloads"></div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-title">
+              <h2>历史记录</h2>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

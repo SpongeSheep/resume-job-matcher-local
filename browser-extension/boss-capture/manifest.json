@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Boss JD 导入匹配工具",
+  "version": "0.1.0",
+  "description": "从已打开的 Boss 直聘岗位页导入岗位描述到本地简历匹配网页。",
+  "permissions": ["tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:5177/*",
+    "http://localhost:5177/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/job_detail/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
